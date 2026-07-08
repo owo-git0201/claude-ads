@@ -5,6 +5,30 @@ All notable changes to claude-ads are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **`/ads seo`** (`skills/ads-seo/SKILL.md`): organic SEO audit covering
+  technical crawlability/indexation, on-page and content quality (incl.
+  keyword cannibalization detection), Core Web Vitals on organic-entry
+  pages, backlink/authority signals, and organic SERP visibility. Includes
+  a Paid/Organic Synergy section that cross-checks against active
+  `ads-google` keywords for cannibalization and funding-gap opportunities.
+  Standalone sub-skill (Wave 2 pattern), no dedicated agent yet.
+- **`/ads shopify`** (`skills/ads-shopify/SKILL.md`): Shopify store health
+  audit covering Google Merchant Center feed quality (disapprovals,
+  ads-on-out-of-stock, required attributes, image policy), theme/checkout
+  performance, cart and checkout CRO, store unit economics data quality
+  (feeding into `ads-math`), and catalog/collection structure for PMax
+  asset group alignment. Standalone sub-skill (Wave 2 pattern), no
+  dedicated agent yet.
+- Scoring category weight tables for both new sub-skills in
+  `ads/references/scoring-system.md`, following the same inline-checklist
+  pattern established by `ads-amazon`, `ads-attribution`, and
+  `ads-server-side-tracking` (dedicated reference files + catalog entries
+  planned for Wave 3).
+
 ## [1.7.1] - 2026-05-18
 
 Patch release covering the post-v1.7.0 polish wave: a comprehensive README
