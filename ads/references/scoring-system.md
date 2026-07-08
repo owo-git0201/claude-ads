@@ -120,6 +120,25 @@ S_total = Σ(C_pass × W_sev × W_cat) / Σ(C_total × W_sev × W_cat) × 100
 | MMP Health (mobile) | 10% | AppsFlyer/Adjust/Branch/Singular configuration |
 | Cross-Device / Customer Match | 5% | Customer Match list freshness, Enhanced Conversions parameter coverage |
 
+### Organic SEO (v1.8 — inline in `skills/ads-seo/SKILL.md`, not yet in catalog)
+| Category | Weight | Rationale |
+|----------|--------|-----------|
+| Technical SEO & Crawlability | 25% | Indexation and crawl errors gate everything else; broken technical SEO invalidates content/authority work |
+| On-Page & Content Quality | 20% | Keyword mapping, cannibalization, content depth vs SERP |
+| Core Web Vitals & UX | 15% | Reuses `ads-landing` CWV thresholds across organic-entry pages |
+| Authority / Backlink Profile | 15% | Referring domain trend, toxic ratio, anchor text distribution |
+| Organic Performance & SERP Visibility | 15% | Ranking distribution, CTR vs position, SERP feature ownership |
+| Paid/Organic Synergy | 10% | Cannibalization and funding-gap checks against active `ads-google` keywords; excluded and re-normalized if no paid campaigns exist |
+
+### Shopify Store Health (v1.8 — inline in `skills/ads-shopify/SKILL.md`, not yet in catalog)
+| Category | Weight | Rationale |
+|----------|--------|-----------|
+| Merchant Center Feed Health | 30% | Feed quality directly caps Google Shopping/PMax performance; ads-on-out-of-stock is pure wasted spend |
+| Store & Theme Performance | 20% | Reuses `ads-landing` CWV thresholds; app script bloat is the dominant speed tax on Shopify |
+| Checkout & Cart CRO | 20% | Cart abandonment, checkout friction, payment method coverage |
+| Store Unit Economics | 15% | AOV/repeat-rate/discount-leakage data quality feeding into `ads-math` |
+| Catalog & Collection Structure | 15% | Collection-to-campaign alignment for PMax asset group prioritization |
+
 ## Grading Thresholds
 
 | Grade | Score | Label | Action Required |
@@ -186,13 +205,16 @@ Cross-platform checks are scored at 100% weight in the aggregate score (not with
 | Apple (SKILL.md inline) | — | — | 35+ | New in v1.7 weight table above |
 | Amazon (SKILL.md inline) | — | — | 30+ | New in v1.7 weight table above |
 | Attribution + Server-side (SKILL.md inline) | — | — | 25+ | New in v1.7 weight table above |
-| **Grand total (all sources)** | **190** | **212** | **~302+** | **+90+ new checks via inline thresholds** |
+| SEO (SKILL.md inline) | — | — | 40+ | New in v1.8 weight table above |
+| Shopify (SKILL.md inline) | — | — | 35+ | New in v1.8 weight table above |
+| **Grand total (all sources)** | **190** | **212** | **~377+** | **+165+ new checks via inline thresholds** |
 
 Note: catalog-tracked checks are verified bidirectionally by the eval harness
-(`tests/audit/test_check_coverage.py`). Apple, Amazon, and Attribution +
-Server-side checks live inline in their respective SKILL.md files; their
+(`tests/audit/test_check_coverage.py`). Apple, Amazon, Attribution + Server-side,
+SEO, and Shopify checks live inline in their respective SKILL.md files; their
 dedicated audit reference files (`apple-audit.md`, `amazon-audit.md`,
-`attribution-audit.md`) and catalog entries land in Wave 3.
+`attribution-audit.md`, `seo-audit.md`, `shopify-audit.md`) and catalog
+entries land in Wave 3.
 
 ---
 

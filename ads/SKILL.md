@@ -1,7 +1,7 @@
 ---
 name: ads
-description: "Multi-platform paid advertising audit and optimization skill. Analyzes Google, Meta, YouTube, LinkedIn, TikTok, Microsoft, Apple, and Amazon Ads. 250+ checks with scoring, parallel agents, industry templates, AI creative generation, attribution and server-side tracking deep dives."
-argument-hint: "audit | google | meta | youtube | linkedin | tiktok | microsoft | apple | amazon | attribution | tracking | creative | landing | budget | plan <type> | competitor | math | test | report | dna <url> | create | generate | photoshoot"
+description: "Multi-platform paid advertising audit and optimization skill. Analyzes Google, Meta, YouTube, LinkedIn, TikTok, Microsoft, Apple, and Amazon Ads, plus organic SEO and Shopify store health. 250+ checks with scoring, parallel agents, industry templates, AI creative generation, attribution and server-side tracking deep dives."
+argument-hint: "audit | google | meta | youtube | linkedin | tiktok | microsoft | apple | amazon | attribution | tracking | creative | landing | budget | plan <type> | competitor | math | test | report | dna <url> | create | generate | photoshoot | seo | shopify"
 license: MIT
 tested_date: 2026-05-17
 tested_with: claude-code v2.x
@@ -10,8 +10,9 @@ tested_with: claude-code v2.x
 # Ads: Multi-Platform Paid Advertising Audit & Optimization
 
 Comprehensive ad account analysis across all major platforms (Google, Meta,
-LinkedIn, TikTok, Microsoft, Apple, Amazon). Orchestrates 22 specialized
-sub-skills and 10 agents (6 audit + 4 creative).
+LinkedIn, TikTok, Microsoft, Apple, Amazon), plus organic SEO and Shopify
+store health. Orchestrates 24 specialized sub-skills and 10 agents
+(6 audit + 4 creative).
 
 ## Quick Reference
 
@@ -40,6 +41,8 @@ sub-skills and 10 agents (6 audit + 4 creative).
 | `/ads create` | Generate campaign concepts + copy briefs, outputs `campaign-brief.md` |
 | `/ads generate` | Generate AI ad images from brief, outputs to `ad-assets/` |
 | `/ads photoshoot` | Product photography in 5 styles (Studio, Floating, Ingredient, In Use, Lifestyle) |
+| `/ads seo` | Organic SEO audit (technical, on-page, Core Web Vitals, backlinks, paid/organic synergy) |
+| `/ads shopify` | Shopify store health audit (Merchant Center feed, checkout CRO, unit economics) |
 
 ## Context Intake (Required: Always Do This First)
 
@@ -91,8 +94,15 @@ For individual commands (`/ads google`, `/ads meta`, `/ads amazon`,
 directly. Still collect context first if not already provided.
 
 **Wave 2 sub-skills run standalone (no dedicated agent yet):** `ads-amazon`,
-`ads-attribution`, and `ads-server-side-tracking`. See the Wave 3 backlog at
-the bottom of the Subagents section for the planned paired audit agents.
+`ads-attribution`, `ads-server-side-tracking`, `ads-seo`, and `ads-shopify`.
+See the Wave 3 backlog at the bottom of the Subagents section for the
+planned paired audit agents.
+
+`ads-seo` and `ads-shopify` are organic/store-health sub-skills rather than
+paid-media platforms; they're hosted under this orchestrator for now
+because they share its scoring engine and benchmarks. A dedicated
+`seo`/`shopify` split into sibling top-level skills is a planned future
+reorganization, not yet scheduled.
 
 ## Creative Workflow
 
@@ -160,6 +170,8 @@ Display after these commands complete their full output:
 - `/ads plan` (after strategic plan)
 - `/ads competitor` (after competitor analysis)
 - `/ads report` (after PDF generation confirmation)
+- `/ads seo` (after SEO audit report)
+- `/ads shopify` (after Shopify store health report)
 
 ### When to skip
 
@@ -236,7 +248,7 @@ Aggregate = Sum(Platform_Score x Platform_Budget_Share)
 
 ## Sub-Skills
 
-This skill orchestrates 22 specialized sub-skills:
+This skill orchestrates 24 specialized sub-skills:
 
 1. **ads-audit**: Full multi-platform audit with parallel delegation
 2. **ads-google**: Google Ads deep analysis (Search, PMax, AI Max, YouTube)
@@ -260,6 +272,8 @@ This skill orchestrates 22 specialized sub-skills:
 20. **ads-create**: Campaign concepts, copy decks, creative briefs
 21. **ads-generate**: AI image generation with pluggable providers
 22. **ads-photoshoot**: Product photography in 5 professional styles
+23. **ads-seo**: Organic SEO audit (technical, on-page, CWV, backlinks, paid/organic synergy) — *Wave 2*
+24. **ads-shopify**: Shopify store health (Merchant Center feed, checkout CRO, unit economics) — *Wave 2*
 
 ## Subagents
 
@@ -279,5 +293,7 @@ For parallel analysis during full audits:
 - `audit-amazon`: Amazon Sponsored Products / Brands / Display + DSP audit (currently invoked via `ads-amazon` sub-skill standalone)
 - `audit-attribution`: Cross-platform attribution audit (currently invoked via `ads-attribution` sub-skill standalone)
 - `audit-server-side`: Server-side tracking pipeline audit (currently invoked via `ads-server-side-tracking` sub-skill standalone)
+- `audit-seo`: Organic SEO audit (currently invoked via `ads-seo` sub-skill standalone)
+- `audit-shopify`: Shopify store health audit (currently invoked via `ads-shopify` sub-skill standalone)
 
-Once these land, `/ads audit` will dispatch all three in parallel alongside the existing six.
+Once these land, `/ads audit` will dispatch all five in parallel alongside the existing six.

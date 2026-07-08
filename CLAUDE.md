@@ -4,10 +4,10 @@
 
 This repository contains **Claude Ads**, a Tier 4 Claude Code skill for comprehensive
 paid advertising analysis across all major platforms. It follows the Agent Skills open
-standard and the 3-layer architecture (directive, orchestration, execution). 22 sub-skills,
+standard and the 3-layer architecture (directive, orchestration, execution). 24 sub-skills,
 10 agents (6 audit + 4 creative), and 12 industry templates cover Google, Meta, YouTube, LinkedIn,
 TikTok, Microsoft, Apple, and Amazon Ads with 250+ weighted audit checks, plus cross-platform
-attribution and server-side tracking deep dives.
+attribution and server-side tracking deep dives, organic SEO, and Shopify store health.
 
 ## Architecture
 
@@ -18,7 +18,7 @@ claude-ads/
     SKILL.md                         # Entry point, routing table, core rules
     references/                      # On-demand knowledge files (25 files)
   scripts/                           # Python execution scripts (repo root; installed under <SKILL_BASE>/ads/scripts/)
-  skills/                            # 22 specialized sub-skills (Wave 2)
+  skills/                            # 24 specialized sub-skills (Wave 2)
     ads-audit/SKILL.md              # Full multi-platform audit
     ads-google/SKILL.md             # Google Ads deep analysis (incl. AI Max)
     ads-meta/SKILL.md               # Meta/Facebook Ads (Andromeda + GEM + Lattice + Entity-ID predictor)
@@ -41,6 +41,8 @@ claude-ads/
     ads-create/SKILL.md             # Campaign concepts and copy briefs
     ads-generate/SKILL.md           # AI ad image generation
     ads-photoshoot/SKILL.md         # Product photography in 5 styles
+    ads-seo/SKILL.md                # Organic SEO audit (technical, on-page, CWV, backlinks)
+    ads-shopify/SKILL.md            # Shopify store health (Merchant Center feed, checkout CRO)
   agents/                            # 10 agents (6 audit + 4 creative)
     audit-google.md                # Google Ads audit agent
     audit-meta.md                  # Meta Ads audit agent
@@ -89,6 +91,8 @@ claude-ads/
 | `/ads create` | Generate campaign concepts + copy briefs → `campaign-brief.md` |
 | `/ads generate` | Generate AI ad images from brief → `ad-assets/` |
 | `/ads photoshoot` | Product photography in 5 styles |
+| `/ads seo` | Organic SEO audit (technical, on-page, CWV, backlinks, paid/organic synergy) — *Wave 2* |
+| `/ads shopify` | Shopify store health audit (Merchant Center feed, checkout CRO, unit economics) — *Wave 2* |
 
 ## Development Rules
 
